@@ -61,4 +61,6 @@ def check_compatibility(config: CarConfig):
         reasons.append("Truck에는 Mando제동장치 사용 불가")
     if config.brake == BOSCH_B and config.steering != BOSCH_S:
         reasons.append("Bosch제동장치에는 Bosch조향장치 이외 사용 불가")
+    if config.engine == BROKEN_ENGINE:
+        reasons.append("엔진이 고장나있습니다")
     return reasons

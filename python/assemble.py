@@ -115,11 +115,11 @@ def select_steering(config, a):
 def run_produced_car(config):
     reasons = check_compatibility(config)
     if reasons:
-        print("자동차가 동작되지 않습니다")
-        return
-    if config.engine == BROKEN_ENGINE:
-        print("엔진이 고장나있습니다.")
-        print("자동차가 움직이지 않습니다.")
+        if config.engine == BROKEN_ENGINE:
+            print("엔진이 고장나있습니다.")
+            print("자동차가 움직이지 않습니다.")
+        else:
+            print("자동차가 동작되지 않습니다")
         return
 
     if config.car_type == SEDAN:

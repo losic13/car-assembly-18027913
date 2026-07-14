@@ -92,7 +92,15 @@ def test_multiple_violations_reported_together():
     ]
 
 
-def test_broken_engine_alone_is_not_yet_a_compatibility_violation():
-    """현재 check_compatibility는 '고장난 엔진'을 검사하지 않는다 (기존 버그, 다음 커밋에서 수정 예정)."""
+def test_broken_engine_alone_is_a_compatibility_violation():
+    """RUN이 '엔진 고장'으로 실패하면 TEST도 반드시 FAIL을 반환해야 한다 (RUN/TEST 불일치 버그 수정)."""
     config = CarConfig(car_type=SEDAN, engine=BROKEN_ENGINE, brake=MANDO, steering=BOSCH_S)
-    assert check_compatibility(config) == []
+    assert check_compatibility(config) == ["엔진이 고장나있습니다"]
+
+
+def test_broken_engine_combined_with_other_violation_reports_both():
+    config = CarConfig(car_type=SEDAN, engine=BROKEN_ENGINE, brake=CONTINENTAL, steering=BOSCH_S)
+    assert check_compatibility(config) == [
+        "Sedan에는 Continental제동장치 사용 불가",
+        "엔진이 고장나있습니다",
+    ]
